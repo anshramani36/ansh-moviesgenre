@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Genre Website</title>
+    <style>
+        /* This is where we added the simple design changes! */
+        body {
+            font-family: Arial, sans-serif; /* Cleaner font */
+            background-color: #f0f4f8; /* A soft, natural light grayish-blue background */
+            color: #333;
+            text-align: center; /* Centers the title and buttons */
+            padding: 20px;
+        }
+
+        /* Makes the buttons look nice */
+        button {
+            background-color: #007BFF; /* Nice blue color */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 5px; /* Rounded corners */
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3; /* Darker blue when you hover over it */
+        }
+
+        /* Puts the movie lists and details inside clean white boxes */
+        #movies, #details {
+            background-color: white;
+            max-width: 400px; /* Stops the box from getting too wide */
+            margin: 20px auto; /* Centers the box */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1); /* Soft shadow */
+            text-align: left; /* Keeps the text aligned to the left inside the box */
+        }
+
+        /* Makes the clickable movie links look neat */
+        a {
+            text-decoration: none;
+            color: #e50914; /* Red links */
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        ul {
+            line-height: 1.8; /* Adds spacing between the movie names */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎬 Movie Genre Explorer</h1>
+
+    <h2>Select Genre</h2>
+
+    <button onclick="showMovies('action')">Action</button>
+    <button onclick="showMovies('comedy')">Comedy</button>
+    <button onclick="showMovies('horror')">Horror</button>
+    <button onclick="showMovies('scifi')">Sci-Fi</button>
+    <button onclick="showMovies('romance')">Romance</button>
+
+    <div id="movies">
+        <p><i>Select a genre above to see movies!</i></p>
+    </div>
+    
+    <div id="details">
+        <p><i>Click a movie name to see its details!</i></p>
+    </div>
+
+    <script>
+        // 1. Show the list of movies
+        function showMovies(genre) {
+            let content = "";
+
+            if (genre === "action") {
+                content = `
+                    <h3>💥 Action Movies</h3>
+                    <ul>
+                        <li><a href="#" onclick="showDetails('Avengers')">Avengers</a></li>
+                        <li><a href="#" onclick="showDetails('Batman')">Batman</a></li>
+                        <li><a href="#" onclick="showDetails('Gladiator')">Gladiator</a></li>
+                    </ul>`;
+            } 
+            else if (genre === "comedy") {
+                content = `
+                    <h3>😂 Comedy Movies</h3>
+                    <ul>
+                        <li><a href="#" onclick="showDetails('3 Idiots')">3 Idiots</a></li>
+                        <li><a href="#" onclick="showDetails('Hera Pheri')">Hera Pheri</a></li>
+                        <li><a href="#" onclick="showDetails('The Hangover')">The Hangover</a></li>
+                    </ul>`;
+            } 
+            else if (genre === "horror") {
+                content = `
+                    <h3>👻 Horror Movies</h3>
+                    <ul>
+                        <li><a href="#" onclick="showDetails('Conjuring')">Conjuring</a></li>
+                        <li><a href="#" onclick="showDetails('It')">It</a></li>
+                        <li><a href="#" onclick="showDetails('A Quiet Place')">A Quiet Place</a></li>
+                    </ul>`;
+            }
+            else if (genre === "scifi") {
+                content = `
+                    <h3>🚀 Sci-Fi Movies</h3>
+                    <ul>
+                        <li><a href="#" onclick="showDetails('Inception')">Inception</a></li>
+                        <li><a href="#" onclick="showDetails('Interstellar')">Interstellar</a></li>
+                        <li><a href="#" onclick="showDetails('The Matrix')">The Matrix</a></li>
+                    </ul>`;
+            }
+            else if (genre === "romance") {
+                content = `
+                    <h3>❤️ Romance Movies</h3>
+                    <ul>
+                        <li><a href="#" onclick="showDetails('Titanic')">Titanic</a></li>
+                        <li><a href="#" onclick="showDetails('The Notebook')">The Notebook</a></li>
+                        <li><a href="#" onclick="showDetails('La La Land')">La La Land</a></li>
+                    </ul>`;
+            }
+
+            document.getElementById("movies").innerHTML = content;
+            document.getElementById("details").innerHTML = "<p><i>Click a movie name to see its details!</i></p>"; 
+        }
+
+        // 2. Show the details based on the movie clicked
+        function showDetails(movieName) {
+            let detailsContent = "";
+
+            // Action
+            if (movieName === "Avengers") detailsContent = "<h3>Avengers</h3><p>Earth's mightiest heroes must come together to fight as a team.</p>";
+            else if (movieName === "Batman") detailsContent = "<h3>Batman</h3><p>A wealthy vigilante fights crime in Gotham City.</p>";
+            else if (movieName === "Gladiator") detailsContent = "<h3>Gladiator</h3><p>A betrayed Roman General seeks revenge against a corrupt emperor.</p>";
+            
+            // Comedy
+            else if (movieName === "3 Idiots") detailsContent = "<h3>3 Idiots</h3><p>Three engineering students navigate friendship and college pressures.</p>";
+            else if (movieName === "Hera Pheri") detailsContent = "<h3>Hera Pheri</h3><p>Three men find the answer to their money problems via a wrong number.</p>";
+            else if (movieName === "The Hangover") detailsContent = "<h3>The Hangover</h3><p>Three friends wake up from a bachelor party with no memory of the previous night.</p>";
+            
+            // Horror
+            else if (movieName === "Conjuring") detailsContent = "<h3>Conjuring</h3><p>Paranormal investigators help a family terrorized by a dark presence.</p>";
+            else if (movieName === "It") detailsContent = "<h3>It</h3><p>A group of bullied kids band together to destroy a shape-shifting monster.</p>";
+            else if (movieName === "A Quiet Place") detailsContent = "<h3>A Quiet Place</h3><p>A family must live in silence to hide from blind creatures that hunt by sound.</p>";
+
+            // Sci-Fi
+            else if (movieName === "Inception") detailsContent = "<h3>Inception</h3><p>A thief enters the dreams of others to steal their secrets.</p>";
+            else if (movieName === "Interstellar") detailsContent = "<h3>Interstellar</h3><p>Astronauts travel through a wormhole to find a new home for humanity.</p>";
+            else if (movieName === "The Matrix") detailsContent = "<h3>The Matrix</h3><p>A computer hacker learns the shocking truth about his reality.</p>";
+
+            // Romance
+            else if (movieName === "Titanic") detailsContent = "<h3>Titanic</h3><p>A romance blooms between two passengers of different social classes on an ill-fated ship.</p>";
+            else if (movieName === "The Notebook") detailsContent = "<h3>The Notebook</h3><p>A poor young man falls in love with a rich young woman, but they are separated.</p>";
+            else if (movieName === "La La Land") detailsContent = "<h3>La La Land</h3><p>A jazz pianist and an aspiring actress fall in love while pursuing their dreams.</p>";
+
+            document.getElementById("details").innerHTML = detailsContent;
+        }
+    </script>
+
+</body>
+</html>
